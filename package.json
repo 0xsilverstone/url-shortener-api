@@ -1,0 +1,21 @@
+{
+  "name": "url-shortener-api",
+  "version": "1.0.0",
+  "description": "A simple URL shortening service API",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": ["url", "shortener", "api", "express"],
+  "author": "0xsilverstone",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "shortid": "^2.2.16",
+    "valid-url": "^1.0.9"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
