@@ -1,4 +1,5 @@
 const express = require('express');
+const urlService = require('./urlService');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -6,6 +7,29 @@ app.use(express.json());
 
 app.get('/', (req, res) => {
   res.json({ message: 'URL Shortener API' });
+});
+
+app.post('/shorten', (req, res) => {
+  try {
+    const { url } = req.body;
+    if (!url) {
+      return res.status(400).json({ error: 'URL is required' });
+    }
+
+    const result = urlService.shortenUrl(url);
+    res.json({
+      shortUrl: `http://localhost:${PORT}/${result.shortCode}`,
+      shortCode: result.shortCode,
+      originalUrl: result.originalUrl
+    });
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+});
+
+app.get('/stats', (req, res) => {
+  const urls = urlService.getAllUrls();
+  res.json(urls);
 });
 
 app.listen(PORT, () => {
