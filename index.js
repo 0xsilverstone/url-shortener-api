@@ -32,6 +32,18 @@ app.get('/stats', (req, res) => {
   res.json(urls);
 });
 
+app.get('/:shortCode', (req, res) => {
+  const { shortCode } = req.params;
+  const urlData = urlService.getUrl(shortCode);
+  
+  if (!urlData) {
+    return res.status(404).json({ error: 'URL not found' });
+  }
+
+  urlService.incrementClick(shortCode);
+  res.redirect(urlData.originalUrl);
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
