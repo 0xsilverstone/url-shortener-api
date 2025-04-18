@@ -1,9 +1,24 @@
 const shortid = require('shortid');
 const validUrl = require('valid-url');
+const Storage = require('./storage');
 
 class UrlService {
   constructor() {
+    this.storage = new Storage();
     this.urls = new Map();
+    this.loadUrls();
+  }
+
+  loadUrls() {
+    const data = this.storage.load();
+    Object.entries(data).forEach(([shortCode, urlData]) => {
+      this.urls.set(shortCode, urlData);
+    });
+  }
+
+  saveUrls() {
+    const data = Object.fromEntries(this.urls);
+    this.storage.save(data);
   }
 
   shortenUrl(originalUrl) {
@@ -20,6 +35,7 @@ class UrlService {
     };
 
     this.urls.set(shortCode, urlData);
+    this.saveUrls();
     return urlData;
   }
 
@@ -31,6 +47,7 @@ class UrlService {
     const urlData = this.urls.get(shortCode);
     if (urlData) {
       urlData.clicks++;
+      this.saveUrls();
     }
     return urlData;
   }
