@@ -1,9 +1,11 @@
 const express = require('express');
 const urlService = require('./urlService');
+const { errorHandler, notFound, rateLimiter } = require('./middleware');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(rateLimiter);
 
 app.get('/', (req, res) => {
   res.json({ message: 'URL Shortener API' });
@@ -43,6 +45,9 @@ app.get('/:shortCode', (req, res) => {
   urlService.incrementClick(shortCode);
   res.redirect(urlData.originalUrl);
 });
+
+app.use(notFound);
+app.use(errorHandler);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
