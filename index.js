@@ -1,8 +1,10 @@
+require('dotenv').config();
 const express = require('express');
 const urlService = require('./urlService');
 const { errorHandler, notFound, rateLimiter } = require('./middleware');
 const app = express();
 const PORT = process.env.PORT || 3000;
+const BASE_URL = process.env.BASE_URL || `http://localhost:${PORT}`;
 
 app.use(express.json());
 app.use(rateLimiter);
@@ -20,7 +22,7 @@ app.post('/shorten', (req, res) => {
 
     const result = urlService.shortenUrl(url);
     res.json({
-      shortUrl: `http://localhost:${PORT}/${result.shortCode}`,
+      shortUrl: `${BASE_URL}/${result.shortCode}`,
       shortCode: result.shortCode,
       originalUrl: result.originalUrl
     });
